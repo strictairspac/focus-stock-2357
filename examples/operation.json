@@ -1,0 +1,9 @@
+{
+  "command": "retire_filter",
+  "expected_generation": 1,
+  "payload": {
+    "filter": "OP-A2",
+    "revision": 1,
+    "ticket": "OP-39"
+  }
+}
