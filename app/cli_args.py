@@ -36,6 +36,30 @@ def parser():
     changes.add_argument("--limit", type=int, default=25)
     events = commands.add_parser("audit", help="Read the mutation trail")
     events.add_argument("--after", type=int, default=0)
+    handover_report = commands.add_parser(
+        "handover-report",
+        help="Compute the darkroom handover return-rate report (exact fractions, snapshot read, streaming)")
+    handover_report.add_argument("--ledger",
+                                  help="JSONL event ledger path; defaults to the SQLite handover ledger")
+    handover_report.add_argument("--handover-db",
+                                 default=os.environ.get("HANDOVER_DB", "data/handover.sqlite3"),
+                                 help="SQLite handover ledger path")
+    handover_report.add_argument("--markdown", action="store_true",
+                                 help="Render the Chinese handover checklist as Markdown")
+    handover_report.add_argument("--out", help="Write the report to this file (Markdown or JSON)")
+    handover_seed = commands.add_parser("handover-seed",
+                                        help="Seed the exact shift scenario (idempotent)")
+    handover_seed.add_argument("--handover-db",
+                                default=os.environ.get("HANDOVER_DB", "data/handover.sqlite3"),
+                                help="SQLite handover ledger path")
+    handover_receipt = commands.add_parser("handover-receipt",
+                                           help="Confirm or idempotently replay a re-inspection receipt")
+    handover_receipt.add_argument("--key", required=True, help="Idempotency/receipt key")
+    handover_receipt.add_argument("--order", required=True, help="Return order id")
+    handover_receipt.add_argument("--pieces", type=int, required=True, help="Confirmed filter pieces")
+    handover_receipt.add_argument("--handover-db",
+                                  default=os.environ.get("HANDOVER_DB", "data/handover.sqlite3"),
+                                  help="SQLite handover ledger path")
     serve = commands.add_parser("serve", help="Start the standard-library HTTP service")
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", default=8000, type=int)

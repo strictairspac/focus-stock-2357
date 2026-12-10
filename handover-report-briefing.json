@@ -1,0 +1,127 @@
+{
+  "title": "暗房交班清单·退片率核对",
+  "snapshot": {
+    "source": "jsonl:examples/handover-ledger.jsonl",
+    "as_of_seq": 8,
+    "as_of_ts": "2026-12-09T20:42:00+08:00",
+    "consistency": "single-stream-prefix"
+  },
+  "kits": {
+    "new": {
+      "kit": "new",
+      "label": "新套组",
+      "issued_sheets": 20001,
+      "has_manifest": true,
+      "confirmed_return_pieces": 2,
+      "confirmed_orders": [
+        {
+          "order_id": "RET-NEW-01",
+          "pieces": 2,
+          "receipt_key": "RCP-RET-NEW-01",
+          "receipt_pieces": 2,
+          "receipt_attempts": 2,
+          "status": "confirmed"
+        }
+      ],
+      "confirmed_order_count": 1,
+      "pending_return_pieces": 1,
+      "pending_orders": [
+        {
+          "order_id": "RET-NEW-02",
+          "pieces": 1,
+          "status": "registered",
+          "note": "新版另有一单只领一片，正等复验回执"
+        }
+      ],
+      "return_rate_confirmed": {
+        "pieces": 2,
+        "issued_sheets": 20001,
+        "fraction": "2/20001",
+        "ratio": 9.99950002499875e-05,
+        "percent": "0.00999950%",
+        "basis_points": "0.999950 bp"
+      },
+      "return_rate_if_pending_confirmed": {
+        "pieces": 3,
+        "issued_sheets": 20001,
+        "fraction": "1/6667",
+        "ratio": 0.00014999250037498125,
+        "percent": "0.01499925%",
+        "basis_points": "1.499925 bp"
+      }
+    },
+    "old": {
+      "kit": "old",
+      "label": "旧套组",
+      "issued_sheets": 20000,
+      "has_manifest": true,
+      "confirmed_return_pieces": 1,
+      "confirmed_orders": [
+        {
+          "order_id": "RET-OLD-01",
+          "pieces": 1,
+          "receipt_key": "RCP-RET-OLD-01",
+          "receipt_pieces": 1,
+          "receipt_attempts": 1,
+          "status": "confirmed"
+        }
+      ],
+      "confirmed_order_count": 1,
+      "pending_return_pieces": 0,
+      "pending_orders": [],
+      "return_rate_confirmed": {
+        "pieces": 1,
+        "issued_sheets": 20000,
+        "fraction": "1/20000",
+        "ratio": 5e-05,
+        "percent": "0.00500000%",
+        "basis_points": "0.500000 bp"
+      },
+      "return_rate_if_pending_confirmed": {
+        "pieces": 1,
+        "issued_sheets": 20000,
+        "fraction": "1/20000",
+        "ratio": 5e-05,
+        "percent": "0.00500000%",
+        "basis_points": "0.500000 bp"
+      }
+    }
+  },
+  "delta_confirmed": {
+    "direction": "up",
+    "old_rate_fraction": "1/20000",
+    "new_rate_fraction": "2/20001",
+    "absolute_change_fraction": "19999/400020000",
+    "absolute_change_ratio": 4.99950002499875e-05,
+    "rate_multiplier": 1.99990000499975,
+    "percentage_points": "+0.00499950 pp",
+    "basis_points": "+0.499950 bp",
+    "relative_change_percent": "+99.99000050%"
+  },
+  "delta_after_pending_receipt": {
+    "direction": "up",
+    "old_rate_fraction": "1/20000",
+    "new_rate_fraction": "1/6667",
+    "absolute_change_fraction": "13333/133340000",
+    "absolute_change_ratio": 9.999250037498125e-05,
+    "rate_multiplier": 2.999850007499625,
+    "percentage_points": "+0.00999925 pp",
+    "basis_points": "+0.999925 bp",
+    "relative_change_percent": "+199.98500075%"
+  },
+  "headline": {
+    "reported_delta_was_zero": true,
+    "corrected_direction_confirmed": "up",
+    "corrected_direction_after_receipt": "up",
+    "new_version_returned_pieces_confirmed": 2,
+    "new_version_returned_pieces_with_pending": 3,
+    "pending_receipt_key": "RCP-NEW-02",
+    "pending_receipt_confirmed_in_snapshot": false,
+    "recommended_final_basis": "wait_for_receipt_then_requery"
+  },
+  "integrity": {
+    "duplicate_receipt_deliveries_deduped": 1,
+    "ignored_events": 0,
+    "memory_limit_bytes": 8388608
+  }
+}

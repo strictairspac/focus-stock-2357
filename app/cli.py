@@ -6,6 +6,9 @@ import sys
 from app.access import cli_actor, from_environment
 from app.cli_args import parser
 from app.errors import BusinessError, PayloadTooLarge
+from app.handover import cli_receipt as handover_receipt_cli
+from app.handover import cli_report as handover_report_cli
+from app.handover import cli_seed as handover_seed_cli
 from app.http_api import create_server
 from app.jsoncodec import MAX_BODY, dump, load, object_value
 from app.service import CatalogService
@@ -49,6 +52,12 @@ def command_handler(args, service, actor):
         return service.deltas(actor, args.after, args.ceiling, args.limit)
     if command == "audit":
         return {"events": service.events(actor, args.after)}
+    if command == "handover-report":
+        return handover_report_cli(args)
+    if command == "handover-seed":
+        return handover_seed_cli(args)
+    if command == "handover-receipt":
+        return handover_receipt_cli(args)
     if command == "measurements":
         return service.measurements(actor, args.generation)
     body = input_file(args.input)

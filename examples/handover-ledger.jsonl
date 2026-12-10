@@ -1,0 +1,8 @@
+{"seq":1,"ts":"2026-12-09T18:00:00+08:00","event":"kit_issued","kit":"old","label":"旧套组","sheets":20000,"manifest":true,"note":"旧套组发20000张，附片单"}
+{"seq":2,"ts":"2026-12-09T18:05:00+08:00","event":"kit_issued","kit":"new","label":"新套组","sheets":20001,"manifest":true,"note":"新套组发20001张，附片单"}
+{"seq":3,"ts":"2026-12-09T19:10:00+08:00","event":"order_created","order_id":"RET-OLD-01","kit":"old","pieces":1,"note":"各退一单：旧单退一片"}
+{"seq":4,"ts":"2026-12-09T19:20:00+08:00","event":"receipt_confirmed","receipt_key":"RCP-RET-OLD-01","order_id":"RET-OLD-01","pieces":1,"kind":"return_receipt"}
+{"seq":5,"ts":"2026-12-09T19:30:00+08:00","event":"order_created","order_id":"RET-NEW-01","kit":"new","pieces":2,"note":"新单退两片"}
+{"seq":6,"ts":"2026-12-09T19:40:00+08:00","event":"receipt_confirmed","receipt_key":"RCP-RET-NEW-01","order_id":"RET-NEW-01","pieces":2,"kind":"return_receipt"}
+{"seq":7,"ts":"2026-12-09T20:05:00+08:00","event":"order_created","order_id":"RET-NEW-02","kit":"new","pieces":1,"note":"新版另有一单只领一片，正等复验回执"}
+{"seq":8,"ts":"2026-12-09T20:42:00+08:00","event":"receipt_confirmed","receipt_key":"RCP-RET-NEW-01","order_id":"RET-NEW-01","pieces":2,"kind":"return_receipt","delivery":"retry","attempt":2,"note":"回执重试，同键不重复计数"}
